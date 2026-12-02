@@ -14,8 +14,8 @@ return {
       diagnostics = {
         enable = false,
       },
-      checkOnSave = {
-        enable = false,
+      checkOnSave = true,
+      check = {
         command = 'clippy',
       },
     },

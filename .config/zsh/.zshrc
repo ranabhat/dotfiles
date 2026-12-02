@@ -8,6 +8,8 @@ path=(
 	$HOME/.cargo/bin
 	$HOME/.opencode/bin
 	$HOME/go/bin
+	$HOME/.bun/bin
+	/opt/nvim/bin
 	$path
 )
 

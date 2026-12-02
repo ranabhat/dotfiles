@@ -16,6 +16,8 @@ export XDG_RUNTIME_DIR="$TMPDIR/xdg_runtime"
     [[ -d "${(P)zdir}" ]] || mkdir -p -- "${(P)zdir}"
   done
 } XDG_{CONFIG,CACHE,DATA,STATE}_HOME
+mkdir -p "$XDG_RUNTIME_DIR"
+chmod 700 "$XDG_RUNTIME_DIR"
 
 export EDITOR="nvim"
 export VISUAL="nvim"

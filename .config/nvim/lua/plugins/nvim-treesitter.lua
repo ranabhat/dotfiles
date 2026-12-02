@@ -8,6 +8,7 @@ return {
     main = 'nvim-treesitter.configs', -- Sets main module to use for opts
     dependencies = {
       'nvim-treesitter/nvim-treesitter-textobjects',
+      branch = 'master',
       lazy = true,
     },
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter`

@@ -16,6 +16,7 @@ function M.apply(config)
 		}, -- Disable ligatures if preferred
 	})
 	config.font_size = 12.5
+	config.force_reverse_video_cursor = true
 	-- config.line_height = 1.2
 
 	-- Color scheme and cursor

@@ -25,7 +25,7 @@ local function on_attach(client, bufnr)
   --   end, { noremap = true, silent = true }, { 'n', 'x' })
   -- end
 
-  if client:supports_method 'textDocument/references' then
+  if client:supports_method 'textDocument/codeAction' then
     keymap('gra', '<cmd>FzfLua lsp_code_actions<cr>', 'vim.lsp.buf.code_action()')
   end
   if client:supports_method 'textDocument/references' then
@@ -95,6 +95,7 @@ vim.diagnostic.config {
     -- current_line = true,
     -- Only show the highest-severity diagnostic on the line
     severity = { min = vim.diagnostic.severity.ERROR },
+    -- severity = { vim.diagnostic.severity.ERROR, vim.diagnostic.severity.WARN },
   },
   severity_sort = true,
   virtual_lines = false,
@@ -114,6 +115,7 @@ vim.diagnostic.config {
     },
   } or {},
 }
+vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = 'Open diagnostic float' })
 local hover = vim.lsp.buf.hover
 ---@diagnostic disable-next-line: duplicate-set-field
 vim.lsp.buf.hover = function()
@@ -164,6 +166,9 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
       .iter(vim.api.nvim_get_runtime_file('lsp/*.lua', true))
       :map(function(file)
         return vim.fn.fnamemodify(file, ':t:r')
+      end)
+      :filter(function(name)
+        return name ~= 'rust_analyzer' --managed by rustaceanim
       end)
       :totable()
     vim.lsp.enable(servers)
