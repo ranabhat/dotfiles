@@ -24,51 +24,20 @@ function M.apply(config)
 	config.launch_menu = {
 		{
 			label = "Wezterm Keybindings",
-			args = { "/opt/homebrew/bin/nvim", "wezterm/keybindings.lua" },
+			args = { "/opt/nvim/bin/nvim", "wezterm/keybindings.lua" },
 			cwd = home .. "/.dotfiles/.config",
 		},
 		{
 			label = "Aerospace config",
-			args = { "/opt/homebrew/bin/nvim", "aerospace/aerospace.toml" },
-			cwd = home .. "/.dotfiles/.config",
-		},
-
-		{
-			label = "Lazygit config",
-			args = { "/opt/homebrew/bin/nvim", "lazygit/config.yml" },
+			args = { "/opt/nvim/bin/nvim", "aerospace/aerospace.toml" },
 			cwd = home .. "/.dotfiles/.config",
 		},
 
 		{
 			label = "zshrc config",
-			args = { "/opt/homebrew/bin/nvim", home .. "/.zshrc" },
-		},
-
-		{
-			label = "fzf config",
-			args = { "/opt/homebrew/bin/nvim", "fzf/fzfrc" },
+			args = { "/opt/nvim/bin/nvim", "zsh/.zshrc" },
 			cwd = home .. "/.dotfiles/.config",
 		},
-
-		-- {
-		-- 	-- Optional label to show in the launcher. If omitted, a label
-		-- 	-- is derived from the `args`
-		-- 	label = "Bash",
-		-- 	-- The argument array to spawn.  If omitted the default program
-		-- 	-- will be used as described in the documentation above
-		-- 	args = { "bash", "-l" },
-		--
-		-- 	-- You can specify an alternative current working directory;
-		-- 	-- if you don't specify one then a default based on the OSC 7
-		-- 	-- escape sequence will be used (see the Shell Integration
-		-- 	-- docs), falling back to the home directory.
-		-- 	-- cwd = "/some/path"
-		--
-		-- 	-- You can override environment variables just for this command
-		-- 	-- by setting this here.  It has the same semantics as the main
-		-- 	-- set_environment_variables configuration option described above
-		-- 	-- set_environment_variables = { FOO = "bar" },
-		-- },
 	}
 	config.ssh_domains = {
 		{
@@ -83,6 +52,16 @@ function M.apply(config)
 	}
 	--Keybindings
 	config.keys = {
+		-- Droid
+		{
+
+			key = "Enter",
+			mods = "SHIFT",
+			action = wezterm.action.SendString("\x1b[13;2u"),
+		},
+
+		--- End Droid setting
+
 		-- Pane splitting
 		{
 			key = '"',
@@ -206,7 +185,7 @@ function M.apply(config)
 			}),
 		},
 		{
-			key = "F11",
+			key = "F12",
 			mods = "ALT",
 			action = wezterm.action.PromptInputLine({
 				description = wezterm.format({
@@ -230,7 +209,7 @@ function M.apply(config)
 			}),
 		},
 		{
-			key = "F12",
+			key = "F11",
 			mods = "ALT",
 			action = wezterm.action.PromptInputLine({
 				description = "Enter new name for tab",
@@ -265,15 +244,13 @@ function M.apply(config)
 			action = wezterm.action.ActivatePaneByIndex(3),
 		},
 		{
-			key = "F8",
+			key = "F10",
 			mods = "ALT",
 			action = wezterm.action_callback(function(window, pane)
 				local home = wezterm.home_dir
 				local workspaces = {
-					{ id = home .. "/Developer/repos/pe-github/parkkisahko-pilot", label = "PP-Ansible" },
-					{ id = home .. "/Developer/dev-tools", label = "Tools" },
-					{ id = home .. "/Developer/pe-issues/device-log", label = "Charger-Log" },
-					{ id = home .. "/.dotfiles/.config", label = "Config" },
+					{ id = home .. "/Developer/ai-scratch-idea", label = "ai-experiment" },
+					{ id = home .. "/.dotfiles/.config", label = "dotfiles" },
 				}
 
 				window:perform_action(
